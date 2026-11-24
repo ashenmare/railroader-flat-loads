@@ -1,0 +1,20 @@
+{
+  "identifier": "ashenmare/flat-loads",
+  "version": "1.1.0",
+  "name": "MoW Loads on Flats",
+  "author": "ashenmare",
+  "description": "Ties, rails, bridge timbers and steel bridge beams may ride on flatcars. Four flats and the ACF 2-Bay Covered Hopper, which the game ships at $0, go on sale, and the F30 and Steel 40ft carry 70 T and 50 T. Data only. Everyone in multiplayer should install it. See README.txt.",
+  "scope": "optional",
+  "dependencies": {
+    "required": [
+      "rr/game >=0.6.3",
+      "rr/loads",
+      "rr/loads-models01",
+      "rr/fb-flatcar04",
+      "rr/fm-flatcar01",
+      "rr/fm-flatcar02",
+      "rr/fm-flatcar03",
+      "rr/hmr-hopper03"
+    ]
+  }
+}
