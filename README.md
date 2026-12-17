@@ -2,7 +2,7 @@
 
 **Nexus Mods** https://www.nexusmods.com/railroader/mods/2382
 
-This is the source of MoW Loads on Flats 1.1.0. The ready-made zip is on the Nexus page.
+This is the source of MoW Loads on Flats 1.1.1. The ready-made zip is on the Nexus page.
 
 Ties, rails, wooden bridge timbers and steel bridge beams may ride on flatcars, the flats you'd want for them go on
 sale, the two steel flats carry what they were built for, and the ACF covered hopper can be bought. A data-only mod, no DLL.
@@ -16,6 +16,7 @@ flats), and none of the four flats below can be bought at all.
   coupled cars, flat or not. Bridge sections and bridge seats are not changed.
 - Scott Tie Plant sells ties to an F50 too (FM flats could already buy ties there). Its own shipments can now also
   arrive on F50s.
+- With Realistic Rail installed, Concrete Ties may ride on the F50 too (the load listed GB and FM only).
 - Rails, timbers and beams draw as themselves on a flat instead of generic crates. The timbers model needs a
   load space 10 m long and the F50 (9.2 m) and the 35ft wooden flat (9.0 m) are shorter, so the mod lowers that one
   minimum to 9 m. It also lowers its minimum width from 2.5 m to 2.3 m so the 67ft mill gondola (2.358 m wide) draws timbers
@@ -79,6 +80,9 @@ completely full car. Cars still scale the model to their own load space as befor
 Car types are added to the game's own list, never replacing it, and skipped if already there. The load model size, the capacities and the
 prices change only from the game's own value; if a game update or another mod already changed one, that change is
 skipped and logged as a warning. If another mod changes the ties load model first, the eight steps are skipped with a warning. A normal start puts the "[flat-loads] capacity" line in Player.log twice, because the game runs the definition pass twice (once more after it reloads packs), and the yard summary line ("[flat-loads] map") once.
+Concrete Ties are only changed when Realistic Rail is installed; without it the mod does nothing for them. Its loader and sales
+need no edit (they follow the load's list), the F50 carries 50 T of them (the weight limit; its load box would hold 150 T), and
+Realistic Rail draws them on any flat or gondola itself.
 One exception: the mod requires the four flatcar packs, so it loads after them. If a game update renames or drops one of
 them, the whole mod turns off, and Manage Mods says it couldn't be loaded.
 

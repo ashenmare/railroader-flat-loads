@@ -1,4 +1,4 @@
-// MoW Loads on Flats (1.1.0): ties, rails, wooden bridge timbers and steel bridge beams may ride on
+// MoW Loads on Flats (1.1.1): ties, rails, wooden bridge timbers and steel bridge beams may ride on
 // the game's flatcars (FM and the FB bulkhead), the MoW yards load and unload them, rails, timbers and beams draw as
 // themselves on a flat, four flats and the ACF 2-Bay Covered Hopper the game ships at basePrice 0 go on sale, and the two stock steel flats' load
 // capacity is raised to their class rating.
@@ -25,6 +25,11 @@
 // Filters are added to, never replaced: the car types we need are appended to whatever list is there (the game's own
 // "GB,FM", another mod's additions), and left out if the list already covers them (same name, or a prefix such as "F*").
 // An empty filter allows every car, so it is left alone.
+//
+// Concrete ties (1.1.1): Realistic Rail's load ashenmare/concrete-tie allows "GB,FM", so the F50 (FB) could not carry it. When that definition exists
+// (Realistic Rail is installed and ordered before this pack: Info.json "load.after") FB is added the same way; otherwise nothing happens and nothing
+// is logged. Nothing else needs a change: the Scott Concrete Ties loader and seller and every interchange sale author no filter and inherit the load's,
+// the MoW yards do not handle the load, and Realistic Rail draws the load itself on any car type starting with F or G.
 //
 // Named types, never F*: F* would admit the 40ft Skeleton Flatcar (FL), whose one slot takes only logs, so a skeleton
 // waybilled for ties would wait forever, and the FP pulpwood rack.
@@ -65,6 +70,10 @@ let timbersMinFrom = [2.5, 1.2, 10.0]
 let timbersMinTo = [2.3, 1.2, 9.0]
 
 let yardTypes = ["FM*", "FB*"]
+
+// Realistic Rail's Concrete Ties load (its Definitions.json): "GB,FM" there; FB is added when it exists
+let concreteTieId = "ashenmare/concrete-tie"
+let concreteTieTypes = ["FB"]
 
 // The ties load model, rr/loadmodel-ties (a StaticLoadModel in rr/loads-models01). The game shows the first n of its instances,
 // n = floor(percent full x instance count) (at least 1 once anything is loaded), and instance i draws models[i % models.count].
@@ -145,6 +154,30 @@ func addTypes(context, id, wanted, why) {
             return
         }
         d["carTypeFilter"] = n
+    })
+}
+
+// Is there a definition with this id yet (a pack ordered before this one)? DefineContext._getDefinition answers null for an unknown id without a log line;
+// modify would throw, and Relay logs a warning for a throw its script catches. If a game update renames it, the answer is "no" and nothing is changed.
+func hasDefinition(context, id) {
+    var found = false
+    try {
+        found = context._getDefinition(id) != null
+    } catch err {
+        found = false
+    }
+    return found
+}
+
+func addTypesIfPresent(context, id, wanted) {
+    if !hasDefinition(context, id) { return }
+    context.modify(id, (obj) => {
+        var d = obj["definition"]
+        var f = filterOf(d)
+        if f.trim().isEmpty {
+            return
+        }
+        d["carTypeFilter"] = withTypes(f, wanted)
     })
 }
 
@@ -289,6 +322,7 @@ func modifyDefinitions(context) {
     for id in modelIds {
         addTypes(context, id, modelTypes, "it draws as itself on flats")
     }
+    addTypesIfPresent(context, concreteTieId, concreteTieTypes)
     setTimbersMinimum(context)
     setTieSteps(context)
     // the one Info line modifyDefinitions writes (a left-alone value also warns, above)
